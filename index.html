@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Residenza Civico 9 — Nuova Costruzione</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --verde:      #1E3A2F;
+    --verde-mid:  #2C5241;
+    --verde-light:#3D6B55;
+    --panna:      #F7F4EE;
+    --panna-warm: #EDE8DF;
+    --oro:        #B89A5A;
+    --testo:      #1A1A1A;
+    --grigio:     #6B7280;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--panna);
+    color: var(--testo);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--verde);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem;
+    height: 60px;
+  }
+  .nav-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--panna);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    color: rgba(247,244,238,0.7);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--oro); }
+
+  /* ── HERO ── */
+  .hero {
+    height: 100vh;
+    background: var(--verde);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: 
+      repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(255,255,255,0.03) 79px, rgba(255,255,255,0.03) 80px),
+      repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(255,255,255,0.03) 79px, rgba(255,255,255,0.03) 80px);
+    pointer-events: none;
+  }
+  /* Signature element: numero civico enorme come watermark */
+  .hero-watermark {
+    position: absolute;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(200px, 35vw, 400px);
+    font-weight: 300;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+    user-select: none;
+    pointer-events: none;
+    letter-spacing: -0.05em;
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--oro);
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 7vw, 5rem);
+    font-weight: 300;
+    color: var(--panna);
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    position: relative;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--oro);
+  }
+  .hero-sub {
+    color: rgba(247,244,238,0.6);
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    max-width: 400px;
+    position: relative;
+    margin-bottom: 2.5rem;
+  }
+  .btn-primary {
+    display: inline-block;
+    background: var(--oro);
+    color: var(--verde);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.9rem 2.2rem;
+    transition: background 0.2s, transform 0.2s;
+    position: relative;
+  }
+  .btn-primary:hover { background: #c8ac6a; transform: translateY(-1px); }
+
+  .hero-scroll {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    color: rgba(247,244,238,0.35);
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    animation: pulse 2.5s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:.35} 50%{opacity:.7} }
+
+  /* ── SEZIONI COMUNI ── */
+  section { padding: 6rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--oro);
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    color: var(--verde);
+  }
+
+  /* ── CARATTERISTICHE ── */
+  #caratteristiche { background: var(--panna); }
+  .caratteristiche-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0;
+    border: 1px solid rgba(30,58,47,0.15);
+    margin-top: 3rem;
+  }
+  .car-item {
+    padding: 2.5rem 2rem;
+    border-right: 1px solid rgba(30,58,47,0.15);
+    border-bottom: 1px solid rgba(30,58,47,0.15);
+  }
+  .car-item:last-child { border-right: none; }
+  .car-icon {
+    width: 36px; height: 36px;
+    margin-bottom: 1rem;
+    color: var(--oro);
+  }
+  .car-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--grigio);
+    margin-bottom: 0.4rem;
+  }
+  .car-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--verde);
+    line-height: 1.2;
+  }
+
+  /* ── TIPOLOGIE ── */
+  #tipologie { background: var(--panna-warm); }
+  .tipologie-tabs {
+    display: flex; gap: 0;
+    border-bottom: 2px solid rgba(30,58,47,0.15);
+    margin-bottom: 3rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: none; border: none; cursor: pointer;
+    padding: 1rem 2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--grigio);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .tab-btn.active { color: var(--verde); border-bottom-color: var(--oro); }
+  .tab-btn:hover { color: var(--verde); }
+
+  .tipologia-panel { display: none; }
+  .tipologia-panel.active { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+
+  .tipo-info { }
+  .tipo-nome {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 400;
+    color: var(--verde);
+    margin-bottom: 0.3rem;
+  }
+  .tipo-mq {
+    font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--oro); margin-bottom: 1.5rem;
+  }
+  .tipo-desc {
+    color: var(--grigio); font-size: 0.9rem; line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+  .tipo-specs { list-style: none; }
+  .tipo-specs li {
+    display: flex; justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(30,58,47,0.1);
+    font-size: 0.85rem;
+  }
+  .tipo-specs li span:first-child { color: var(--grigio); }
+  .tipo-specs li span:last-child { font-weight: 500; color: var(--verde); }
+
+  .tipo-media { display: flex; flex-direction: column; gap: 1rem; }
+  .media-placeholder {
+    background: var(--verde);
+    aspect-ratio: 4/3;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 0.75rem;
+    color: rgba(247,244,238,0.5);
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .media-placeholder:hover { background: var(--verde-mid); }
+  .media-placeholder svg { opacity: 0.4; }
+  .media-placeholder.has-image img {
+    width: 100%; height: 100%; object-fit: cover;
+    position: absolute; inset: 0;
+  }
+  .media-placeholder.has-image .placeholder-text { display: none; }
+  .placeholder-text { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+
+  .media-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .media-row .media-placeholder { aspect-ratio: 1/1; }
+
+  /* Upload overlay */
+  .upload-hint {
+    font-size: 0.65rem; color: rgba(247,244,238,0.35);
+    margin-top: 0.25rem;
+  }
+  .file-input-hidden { display: none; }
+
+  /* ── RENDER GALLERY ── */
+  #render { background: var(--verde); }
+  #render .section-title { color: var(--panna); }
+  #render .section-eyebrow { }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 2px;
+    margin-top: 3rem;
+  }
+  .gallery-item {
+    background: var(--verde-mid);
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+  }
+  .gallery-item:first-child {
+    grid-row: 1 / 3;
+    aspect-ratio: auto;
+    min-height: 400px;
+  }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+  .gallery-item:hover img { transform: scale(1.04); }
+  .gallery-placeholder {
+    width: 100%; height: 100%; min-height: 200px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 0.5rem;
+    color: rgba(247,244,238,0.3);
+    font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .gallery-placeholder:hover { background: rgba(255,255,255,0.04); }
+  .gallery-placeholder svg { opacity: 0.3; }
+
+  /* ── CONTATTI ── */
+  #contatti { background: var(--panna); }
+  .contatti-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; margin-top: 3rem; }
+  .contatto-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-field { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-field label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--grigio); }
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    background: transparent;
+    border: 1px solid rgba(30,58,47,0.25);
+    padding: 0.75rem 1rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    color: var(--testo);
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+  .form-field input:focus,
+  .form-field select:focus,
+  .form-field textarea:focus { border-color: var(--verde); }
+  .form-field textarea { resize: vertical; min-height: 100px; }
+  .btn-form {
+    background: var(--verde);
+    color: var(--panna);
+    border: none; cursor: pointer;
+    font-size: 0.78rem; font-weight: 500;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 1rem 2rem; margin-top: 0.5rem;
+    transition: background 0.2s;
+    align-self: flex-start;
+  }
+  .btn-form:hover { background: var(--verde-mid); }
+
+  .contatto-info { }
+  .contatto-info p { color: var(--grigio); font-size: 0.9rem; line-height: 1.8; margin-bottom: 2rem; }
+  .contatto-detail { display: flex; flex-direction: column; gap: 1rem; }
+  .cd-item { display: flex; gap: 1rem; align-items: flex-start; }
+  .cd-icon { color: var(--oro); flex-shrink: 0; margin-top: 2px; }
+  .cd-text { font-size: 0.85rem; color: var(--testo); }
+  .cd-label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--grigio); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--verde);
+    padding: 2rem;
+    text-align: center;
+    color: rgba(247,244,238,0.4);
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+  }
+  footer strong { color: rgba(247,244,238,0.7); }
+
+  /* ── QR TOOL PANEL ── */
+  .qr-panel {
+    position: fixed;
+    bottom: 2rem; right: 2rem;
+    background: white;
+    border: 2px solid var(--verde);
+    padding: 1.5rem;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.2);
+    z-index: 200;
+    width: 280px;
+    display: none;
+  }
+  .qr-panel.open { display: block; }
+  .qr-panel-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--verde);
+    margin-bottom: 0.5rem;
+  }
+  .qr-panel-sub { font-size: 0.72rem; color: var(--grigio); margin-bottom: 1.2rem; line-height: 1.5; }
+  #qr-url-input {
+    width: 100%; border: 1px solid rgba(30,58,47,0.3);
+    padding: 0.6rem 0.8rem; font-size: 0.8rem;
+    font-family: 'Inter', sans-serif;
+    outline: none; margin-bottom: 0.8rem;
+    color: var(--testo);
+  }
+  #qr-url-input:focus { border-color: var(--verde); }
+  #qrcode { margin: 1rem 0; display: flex; justify-content: center; }
+  #qrcode canvas, #qrcode img { border: 4px solid white; }
+  .qr-btns { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .btn-qr {
+    flex: 1; padding: 0.6rem; border: none; cursor: pointer;
+    font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    font-family: 'Inter', sans-serif;
+    transition: background 0.2s;
+  }
+  .btn-qr-gen { background: var(--verde); color: var(--panna); }
+  .btn-qr-gen:hover { background: var(--verde-mid); }
+  .btn-qr-dl { background: var(--oro); color: var(--verde); font-weight: 500; }
+  .btn-qr-dl:hover { background: #c8ac6a; }
+  .qr-close {
+    position: absolute; top: 0.75rem; right: 0.75rem;
+    background: none; border: none; cursor: pointer;
+    color: var(--grigio); font-size: 1.2rem; line-height: 1;
+  }
+
+  /* Toggle QR button */
+  .qr-fab {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 199;
+    background: var(--verde); color: var(--panna);
+    border: none; cursor: pointer;
+    width: 54px; height: 54px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    transition: background 0.2s, transform 0.2s;
+    font-size: 0;
+  }
+  .qr-fab:hover { background: var(--verde-mid); transform: scale(1.05); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+    .tipologia-panel.active { grid-template-columns: 1fr; gap: 2rem; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-item:first-child { grid-column: 1 / -1; grid-row: auto; }
+    .contatti-grid { grid-template-columns: 1fr; }
+    .caratteristiche-grid { grid-template-columns: 1fr 1fr; }
+    .car-item:nth-child(2n) { border-right: none; }
+    .qr-panel { width: calc(100vw - 2rem); right: 1rem; bottom: 1rem; }
+    .qr-fab { bottom: 1rem; right: 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Residenza Civico 9</div>
+  <div class="nav-links">
+    <a href="#caratteristiche">Il Progetto</a>
+    <a href="#tipologie">Tipologie</a>
+    <a href="#render">Gallery</a>
+    <a href="#contatti">Contatti</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-watermark">9</div>
+  <div class="hero-eyebrow">Nuova Costruzione · Lodi</div>
+  <h1>Residenza<br><em>Civico 9</em></h1>
+  <p class="hero-sub">Appartamenti di nuova costruzione. Qualità costruttiva, efficienza energetica, spazi pensati per durare.</p>
+  <a href="#tipologie" class="btn-primary">Scopri le tipologie</a>
+  <div class="hero-scroll">↓ &nbsp; Scopri</div>
+</section>
+
+<!-- CARATTERISTICHE -->
+<section id="caratteristiche">
+  <div class="container">
+    <div class="section-eyebrow">Il Progetto</div>
+    <h2 class="section-title">Costruito per<br>chi non scende a compromessi</h2>
+    <div class="caratteristiche-grid">
+      <div class="car-item">
+        <svg class="car-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <div class="car-label">Tipologie</div>
+        <div class="car-value">3 soluzioni</div>
+      </div>
+      <div class="car-item">
+        <svg class="car-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        <div class="car-label">Classe energetica</div>
+        <div class="car-value">Classe A</div>
+      </div>
+      <div class="car-item">
+        <svg class="car-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <div class="car-label">Consegna prevista</div>
+        <div class="car-value">2025 / 2026</div>
+      </div>
+      <div class="car-item">
+        <svg class="car-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <div class="car-label">Posizione</div>
+        <div class="car-value">Lodi</div>
+      </div>
+      <div class="car-item">
+        <svg class="car-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        <div class="car-label">Impianti</div>
+        <div class="car-value">Domotica</div>
+      </div>
+      <div class="car-item" style="border-right:none">
+        <svg class="car-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        <div class="car-label">Conformità</div>
+        <div class="car-value">NZE · D.Lgs 48</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPOLOGIE -->
+<section id="tipologie">
+  <div class="container">
+    <div class="section-eyebrow">Tipologie</div>
+    <h2 class="section-title">Tre modi di abitare<br>lo stesso spazio</h2>
+
+    <div class="tipologie-tabs">
+      <button class="tab-btn active" onclick="showTipo(0, this)">Bilocale</button>
+      <button class="tab-btn" onclick="showTipo(1, this)">Trilocale</button>
+      <button class="tab-btn" onclick="showTipo(2, this)">Quadrilocale</button>
+    </div>
+
+    <!-- BILOCALE -->
+    <div class="tipologia-panel active" id="tipo-0">
+      <div class="tipo-info">
+        <div class="tipo-nome">Bilocale</div>
+        <div class="tipo-mq">da 55 mq · Piano 1°–3°</div>
+        <p class="tipo-desc">Spazio contenuto, progettato senza rinunce. Soggiorno-cucina open space, camera matrimoniale, bagno con doccia a filo pavimento. Ideale come prima casa o investimento.</p>
+        <ul class="tipo-specs">
+          <li><span>Superficie lorda</span><span>55 – 62 mq</span></li>
+          <li><span>Vani</span><span>2 + servizi</span></li>
+          <li><span>Bagni</span><span>1</span></li>
+          <li><span>Posto auto</span><span>Incluso</span></li>
+          <li><span>Cantina</span><span>Disponibile</span></li>
+          <li><span>Prezzo indicativo</span><span>Su richiesta</span></li>
+        </ul>
+      </div>
+      <div class="tipo-media">
+        <div class="media-placeholder" id="render-0-0" onclick="triggerUpload('render-0-0', 'img-0-0')">
+          <input type="file" class="file-input-hidden" id="img-0-0" accept="image/*" onchange="loadImage(this, 'render-0-0')">
+          <div class="placeholder-text">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Render Interno</span>
+            <span class="upload-hint">Clicca per caricare</span>
+          </div>
+        </div>
+        <div class="media-row">
+          <div class="media-placeholder" id="render-0-1" onclick="triggerUpload('render-0-1', 'img-0-1')">
+            <input type="file" class="file-input-hidden" id="img-0-1" accept="image/*" onchange="loadImage(this, 'render-0-1')">
+            <div class="placeholder-text">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+              <span>Pianta</span>
+              <span class="upload-hint">Carica</span>
+            </div>
+          </div>
+          <div class="media-placeholder" id="render-0-2" onclick="triggerUpload('render-0-2', 'img-0-2')">
+            <input type="file" class="file-input-hidden" id="img-0-2" accept="image/*" onchange="loadImage(this, 'render-0-2')">
+            <div class="placeholder-text">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span>Vista esterna</span>
+              <span class="upload-hint">Carica</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRILOCALE -->
+    <div class="tipologia-panel" id="tipo-1">
+      <div class="tipo-info">
+        <div class="tipo-nome">Trilocale</div>
+        <div class="tipo-mq">da 80 mq · Piano 1°–4°</div>
+        <p class="tipo-desc">La tipologia più richiesta. Due camere da letto, doppi servizi, soggiorno generoso con accesso diretto alla terrazza. Per famiglie che cercano spazio e funzionalità senza rinunciare all'estetica.</p>
+        <ul class="tipo-specs">
+          <li><span>Superficie lorda</span><span>80 – 95 mq</span></li>
+          <li><span>Vani</span><span>3 + servizi</span></li>
+          <li><span>Bagni</span><span>2</span></li>
+          <li><span>Terrazza</span><span>12 – 18 mq</span></li>
+          <li><span>Posto auto</span><span>Incluso</span></li>
+          <li><span>Prezzo indicativo</span><span>Su richiesta</span></li>
+        </ul>
+      </div>
+      <div class="tipo-media">
+        <div class="media-placeholder" id="render-1-0" onclick="triggerUpload('render-1-0', 'img-1-0')">
+          <input type="file" class="file-input-hidden" id="img-1-0" accept="image/*" onchange="loadImage(this, 'render-1-0')">
+          <div class="placeholder-text">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Render Interno</span>
+            <span class="upload-hint">Clicca per caricare</span>
+          </div>
+        </div>
+        <div class="media-row">
+          <div class="media-placeholder" id="render-1-1" onclick="triggerUpload('render-1-1', 'img-1-1')">
+            <input type="file" class="file-input-hidden" id="img-1-1" accept="image/*" onchange="loadImage(this, 'render-1-1')">
+            <div class="placeholder-text">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+              <span>Pianta</span>
+              <span class="upload-hint">Carica</span>
+            </div>
+          </div>
+          <div class="media-placeholder" id="render-1-2" onclick="triggerUpload('render-1-2', 'img-1-2')">
+            <input type="file" class="file-input-hidden" id="img-1-2" accept="image/*" onchange="loadImage(this, 'render-1-2')">
+            <div class="placeholder-text">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span>Vista esterna</span>
+              <span class="upload-hint">Carica</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUADRILOCALE -->
+    <div class="tipologia-panel" id="tipo-2">
+      <div class="tipo-info">
+        <div class="tipo-nome">Quadrilocale</div>
+        <div class="tipo-mq">da 110 mq · Piano 3°–4°</div>
+        <p class="tipo-desc">La soluzione premium. Tre camere da letto, bagno padronale con vasca, ampia zona giorno con cucina separata. Disponibili ai piani alti con vista libera su tre lati.</p>
+        <ul class="tipo-specs">
+          <li><span>Superficie lorda</span><span>110 – 130 mq</span></li>
+          <li><span>Vani</span><span>4 + servizi</span></li>
+          <li><span>Bagni</span><span>2 + WC</span></li>
+          <li><span>Terrazza / Balconi</span><span>20 – 35 mq</span></li>
+          <li><span>Box auto</span><span>Doppio disponibile</span></li>
+          <li><span>Prezzo indicativo</span><span>Su richiesta</span></li>
+        </ul>
+      </div>
+      <div class="tipo-media">
+        <div class="media-placeholder" id="render-2-0" onclick="triggerUpload('render-2-0', 'img-2-0')">
+          <input type="file" class="file-input-hidden" id="img-2-0" accept="image/*" onchange="loadImage(this, 'render-2-0')">
+          <div class="placeholder-text">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Render Interno</span>
+            <span class="upload-hint">Clicca per caricare</span>
+          </div>
+        </div>
+        <div class="media-row">
+          <div class="media-placeholder" id="render-2-1" onclick="triggerUpload('render-2-1', 'img-2-1')">
+            <input type="file" class="file-input-hidden" id="img-2-1" accept="image/*" onchange="loadImage(this, 'render-2-1')">
+            <div class="placeholder-text">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+              <span>Pianta</span>
+              <span class="upload-hint">Carica</span>
+            </div>
+          </div>
+          <div class="media-placeholder" id="render-2-2" onclick="triggerUpload('render-2-2', 'img-2-2')">
+            <input type="file" class="file-input-hidden" id="img-2-2" accept="image/*" onchange="loadImage(this, 'render-2-2')">
+            <div class="placeholder-text">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span>Vista esterna</span>
+              <span class="upload-hint">Carica</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- RENDER GALLERY -->
+<section id="render">
+  <div class="container">
+    <div class="section-eyebrow">Gallery</div>
+    <h2 class="section-title" style="color:var(--panna)">Render &amp; Piante</h2>
+    <div class="gallery-grid">
+      <div class="gallery-item" onclick="triggerGalleryUpload('gimg-0', 'ginput-0')">
+        <input type="file" class="file-input-hidden" id="ginput-0" accept="image/*" onchange="loadGalleryImage(this, 'gimg-0')">
+        <div class="gallery-placeholder" id="gimg-0">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span>Render principale</span>
+          <span style="font-size:0.6rem;opacity:.5">Clicca per caricare</span>
+        </div>
+      </div>
+      <div class="gallery-item" onclick="triggerGalleryUpload('gimg-1', 'ginput-1')">
+        <input type="file" class="file-input-hidden" id="ginput-1" accept="image/*" onchange="loadGalleryImage(this, 'gimg-1')">
+        <div class="gallery-placeholder" id="gimg-1">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+          <span>Vista esterna</span>
+        </div>
+      </div>
+      <div class="gallery-item" onclick="triggerGalleryUpload('gimg-2', 'ginput-2')">
+        <input type="file" class="file-input-hidden" id="ginput-2" accept="image/*" onchange="loadGalleryImage(this, 'gimg-2')">
+        <div class="gallery-placeholder" id="gimg-2">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span>Dettaglio</span>
+        </div>
+      </div>
+      <div class="gallery-item" onclick="triggerGalleryUpload('gimg-3', 'ginput-3')">
+        <input type="file" class="file-input-hidden" id="ginput-3" accept="image/*" onchange="loadGalleryImage(this, 'gimg-3')">
+        <div class="gallery-placeholder" id="gimg-3">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+          <span>Pianta piano tipo</span>
+        </div>
+      </div>
+      <div class="gallery-item" onclick="triggerGalleryUpload('gimg-4', 'ginput-4')">
+        <input type="file" class="file-input-hidden" id="ginput-4" accept="image/*" onchange="loadGalleryImage(this, 'gimg-4')">
+        <div class="gallery-placeholder" id="gimg-4">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span>Cucina / living</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATTI -->
+<section id="contatti">
+  <div class="container">
+    <div class="section-eyebrow">Contatti</div>
+    <h2 class="section-title">Prenota una<br>consulenza gratuita</h2>
+    <div class="contatti-grid">
+      <div class="contatto-form">
+        <div class="form-field">
+          <label>Nome e cognome</label>
+          <input type="text" placeholder="Mario Rossi">
+        </div>
+        <div class="form-field">
+          <label>Telefono</label>
+          <input type="tel" placeholder="+39 333 000 0000">
+        </div>
+        <div class="form-field">
+          <label>Email</label>
+          <input type="email" placeholder="mario@email.com">
+        </div>
+        <div class="form-field">
+          <label>Tipologia di interesse</label>
+          <select>
+            <option value="">Seleziona...</option>
+            <option>Bilocale</option>
+            <option>Trilocale</option>
+            <option>Quadrilocale</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Messaggio</label>
+          <textarea placeholder="Desidero maggiori informazioni su..."></textarea>
+        </div>
+        <button class="btn-form">Invia richiesta</button>
+      </div>
+      <div class="contatto-info">
+        <p>Il nostro team risponde entro 24 ore. Per informazioni urgenti puoi contattarci direttamente al numero sottostante.</p>
+        <div class="contatto-detail">
+          <div class="cd-item">
+            <svg class="cd-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.1 1.18a2 2 0 012-.18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.18a16 16 0 006.29 6.29l1.45-1.45a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            <div><div class="cd-label">Telefono</div><div class="cd-text">+39 — — — — — — — —</div></div>
+          </div>
+          <div class="cd-item">
+            <svg class="cd-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <div><div class="cd-label">Email</div><div class="cd-text">ordini@infourbancheck.it</div></div>
+          </div>
+          <div class="cd-item">
+            <svg class="cd-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div><div class="cd-label">Indirizzo</div><div class="cd-text">Lodi (LO) · Lombardia</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Residenza Civico 9</strong> &nbsp;·&nbsp; Nuova Costruzione · Lodi &nbsp;·&nbsp; Gestito da UrbanCheck — infourbancheck.it
+  <br><br>
+  <span>Le informazioni e i render sono indicativi. Per dettagli definitivi contattare il venditore.</span>
+</footer>
+
+<!-- QR FAB -->
+<button class="qr-fab" onclick="toggleQR()" title="Genera QR Code">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+    <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+    <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="3" height="3"/>
+    <rect x="19" y="14" width="2" height="2"/><rect x="14" y="19" width="2" height="2"/>
+    <rect x="18" y="19" width="3" height="2"/>
+  </svg>
+</button>
+
+<!-- QR PANEL -->
+<div class="qr-panel" id="qr-panel">
+  <button class="qr-close" onclick="toggleQR()">×</button>
+  <div class="qr-panel-title">Genera QR Code</div>
+  <p class="qr-panel-sub">Inserisci l'URL dove caricherai questa pagina (es. su GitHub Pages, hosting, ecc.) e genera il QR da stampare sullo striscione.</p>
+  <input type="text" id="qr-url-input" placeholder="https://residenzacivico9.it" value="https://residenzacivico9.it">
+  <div id="qrcode"></div>
+  <div class="qr-btns">
+    <button class="btn-qr btn-qr-gen" onclick="generateQR()">Genera</button>
+    <button class="btn-qr btn-qr-dl" onclick="downloadQR()">Scarica PNG</button>
+  </div>
+</div>
+
+<script>
+  // Tabs
+  function showTipo(idx, btn) {
+    document.querySelectorAll('.tipologia-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tipo-' + idx).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Image upload tipologie
+  function triggerUpload(placeholderId, inputId) {
+    document.getElementById(inputId).click();
+  }
+  function loadImage(input, placeholderId) {
+    if (!input.files || !input.files[0]) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const ph = document.getElementById(placeholderId);
+      ph.classList.add('has-image');
+      // Remove existing img if any
+      const existing = ph.querySelector('img.loaded-img');
+      if (existing) existing.remove();
+      const img = document.createElement('img');
+      img.src = e.target.result;
+      img.className = 'loaded-img';
+      img.style.cssText = 'width:100%;height:100%;object-fit:cover;position:absolute;inset:0;';
+      ph.appendChild(img);
+      ph.querySelector('.placeholder-text').style.display = 'none';
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+
+  // Gallery upload
+  function triggerGalleryUpload(divId, inputId) {
+    document.getElementById(inputId).click();
+  }
+  function loadGalleryImage(input, divId) {
+    if (!input.files || !input.files[0]) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const div = document.getElementById(divId);
+      const existing = div.querySelector('img.gloaded');
+      if (existing) existing.remove();
+      div.innerHTML = '';
+      const img = document.createElement('img');
+      img.src = e.target.result;
+      img.className = 'gloaded';
+      img.style.cssText = 'width:100%;height:100%;object-fit:cover;';
+      div.appendChild(img);
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+
+  // QR
+  let qrInstance = null;
+  function toggleQR() {
+    const panel = document.getElementById('qr-panel');
+    const fab = document.querySelector('.qr-fab');
+    const isOpen = panel.classList.toggle('open');
+    fab.style.display = isOpen ? 'none' : 'flex';
+    if (isOpen && !qrInstance) generateQR();
+  }
+  function generateQR() {
+    const url = document.getElementById('qr-url-input').value.trim() || 'https://residenzacivico9.it';
+    const container = document.getElementById('qrcode');
+    container.innerHTML = '';
+    qrInstance = new QRCode(container, {
+      text: url,
+      width: 200, height: 200,
+      colorDark: '#1E3A2F',
+      colorLight: '#FFFFFF',
+      correctLevel: QRCode.CorrectLevel.H
+    });
+  }
+  function downloadQR() {
+    const canvas = document.querySelector('#qrcode canvas');
+    if (!canvas) { generateQR(); setTimeout(downloadQR, 300); return; }
+    const link = document.createElement('a');
+    link.download = 'QR-Residenza-Civico9.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  }
+
+  // Auto-generate QR on load
+  window.addEventListener('load', () => { generateQR(); });
+</script>
+</body>
+</html>
